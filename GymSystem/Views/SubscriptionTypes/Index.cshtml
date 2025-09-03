@@ -1,0 +1,81 @@
+﻿@model IEnumerable<GymSystem.Models.SubscriptionType>
+
+@{
+    ViewData["Title"] = "Subscription Types List";
+}
+
+<div class="d-flex justify-content-between align-items-center my-4 flex-wrap gap-2">
+    <h1 class="mb-0">
+        <i class="bi bi-tags-fill me-2 text-success"></i> Subscription Types List
+    </h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" asp-controller="Subscriptions" class="btn btn-outline-primary fw-bold">
+            <i class="bi bi-journal-check me-1"></i> Back To Subscriptions
+        </a>
+        <a asp-action="Create" class="btn btn-success fw-bold">
+            <i class="bi bi-plus-circle me-1"></i> Create New Subscription Type
+        </a>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="mb-3 col-lg-4 col-md-6 col-sm-12 px-0">
+    <div class="input-group shadow-sm">
+        <input type="text" name="search" value="@ViewBag.CurrentSearch"
+               class="form-control" placeholder="Search by name..." />
+        <button type="submit" class="btn btn-secondary">
+            <i class="bi bi-search"></i>
+        </button>
+    </div>
+</form>
+
+@if (Model.Any())
+{
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <caption class="caption-top text-center fs-4 fw-bold">
+                <i class="bi bi-list-ul me-1"></i> All Subscription Types
+            </caption>
+            <thead class="table-dark">
+                <tr>
+                    <th><i class="bi bi-hash"></i> @Html.DisplayNameFor(m => m.First().Id)</th>
+                    <th><i class="bi bi-card-text"></i> @Html.DisplayNameFor(m => m.First().Name)</th>
+                    <th><i class="bi bi-clock-history"></i> @Html.DisplayNameFor(m => m.First().DurationInDays)</th>
+                    <th><i class="bi bi-currency-dollar"></i> @Html.DisplayNameFor(m => m.First().Price)</th>
+                    <th class="text-center text-nowrap"><i class="bi bi-gear"></i> Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var type in Model)
+                {
+                    <tr>
+                        <td>@type.Id</td>
+                        <td>@type.Name</td>
+                        <td>@type.DurationInDays</td>
+                        <td>@type.Price.ToString("C")</td>
+                        <td class="text-center text-nowrap">
+                            <a asp-action="Details" asp-route-id="@type.Id"
+                               class="btn btn-info btn-sm me-1" title="View Details">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@type.Id"
+                               class="btn btn-warning btn-sm me-1" title="Edit Subscription Type">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@type.Id"
+                               class="btn btn-danger btn-sm" title="Delete Subscription Type">
+                                <i class="bi bi-trash-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger d-flex align-items-center justify-content-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        There are no subscription types to display.
+    </div>
+}

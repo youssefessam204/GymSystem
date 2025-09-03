@@ -1,0 +1,82 @@
+﻿@model GymSystem.Models.Customer
+
+<h1 class="alert alert-success text-center display-6 fw-bold">
+    <i class="bi bi-person-plus-fill me-2"></i> Create Customer
+</h1>
+
+
+<div class="row justify-content-center">
+    <form class="col-lg-5 col-md-7 col-sm-10" method="post" asp-controller="Customers" asp-action="Create" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1"></i> @Html.DisplayNameFor(m => m.FullName)</label>
+            <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1"></i> @Html.DisplayNameFor(m => m.PhoneNumber)</label>
+            <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1"></i> @Html.DisplayNameFor(m => m.Email)</label>
+            <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-calendar3 me-1"></i> @Html.DisplayNameFor(m => m.DateOfBirth)</label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-geo-alt-fill me-1"></i> @Html.DisplayNameFor(m => m.Address)</label>
+            <input asp-for="Address" class="form-control" placeholder="Enter address" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-calendar-check-fill me-1"></i> @Html.DisplayNameFor(m => m.JoinDate)</label>
+            <input asp-for="JoinDate" type="date" class="form-control" />
+            <span asp-validation-for="JoinDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="bi bi-image me-1"></i> @Html.DisplayNameFor(m => m.ImageFile)</label>
+            <input asp-for="ImageFile" type="file" accept=".png,.jpg,.jpeg" class="form-control" id="imageFile" onchange="previewImage()" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle me-1"></i> Back to List
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i> Create
+            </button>
+        </div>
+    </form>
+
+    <div class="col-lg-4 col-md-5 col-sm-10 text-center">
+        <img id="previewImg" src="/images/No_Image_Available.png" class="img-thumbnail shadow-sm" style="max-width: 100%; object-fit: contain;" alt="Customer Image Preview" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function previewImage() {
+            var input = document.getElementById('imageFile');
+            var preview = document.getElementById('previewImg');
+
+            if (input.files && input.files[0]) {
+                preview.src = URL.createObjectURL(input.files[0]);
+            } else {
+                preview.src = '/images/No_Image_Available.png';
+            }
+        }
+    </script>
+}

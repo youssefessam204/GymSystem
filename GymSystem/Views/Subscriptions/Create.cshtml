@@ -1,0 +1,40 @@
+﻿@model GymSystem.Models.Subscription
+
+<h1 class="alert alert-success text-center display-6">
+    <i class="bi bi-card-list me-2"></i> Create Subscription
+</h1>
+
+<div class="row justify-content-center">
+    <form class="col-4" method="post" asp-controller="Subscriptions" asp-action="Create">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">@Html.DisplayNameFor(s => s.CustomerId)</label>
+            <select class="form-select" asp-for="CustomerId" asp-items="@(new SelectList(ViewBag.Customers, "Id", "FullName"))">
+                <option value="">-- Select Customer --</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">@Html.DisplayNameFor(s => s.SubscriptionTypeId)</label>
+            <select class="form-select" asp-for="SubscriptionTypeId" asp-items="@(new SelectList(ViewBag.SubscriptionTypes, "Id", "Name"))">
+                <option value="">-- Select Subscription Type --</option>
+            </select>
+            <span asp-validation-for="SubscriptionTypeId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">@Html.DisplayNameFor(s => s.StartDate)</label>
+            <input type="date" asp-for="StartDate" class="form-control" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            <i class="bi bi-plus-circle me-1"></i> Create
+        </button>
+        <a asp-controller="Subscriptions" asp-action="Index" class="btn btn-secondary mt-3 ms-2">
+            <i class="bi bi-arrow-left-circle me-1"></i> Back to List
+        </a>
+    </form>
+</div>

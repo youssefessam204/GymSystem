@@ -1,0 +1,63 @@
+﻿@model GymSystem.Models.Payment
+
+@{
+    ViewData["Title"] = "Edit Payment";
+}
+
+<h1 class="alert alert-warning text-center display-6">
+    <i class="bi bi-pencil-square me-2"></i> Edit Payment
+</h1>
+
+<div class="row justify-content-center align-items-center gy-4">
+    <form class="col-md-5 col-sm-8" method="post" asp-action="EditCurrent" novalidate>
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-person-fill me-1"></i> @Html.DisplayNameFor(p => p.CustomerId)</label>
+            <select asp-for="CustomerId" class="form-select"
+                    asp-items="@(new SelectList(ViewBag.CustomersSelectList, "Value", "Text", Model.CustomerId))">
+                <option value="">-- Select Customer --</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-currency-dollar me-1"></i> @Html.DisplayNameFor(p => p.Amount)</label>
+            <input asp-for="Amount" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Amount" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-calendar-event me-1"></i> @Html.DisplayNameFor(p => p.PaymentDate)</label>
+            <input asp-for="PaymentDate" type="date" class="form-control" />
+            <span asp-validation-for="PaymentDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-credit-card me-1"></i> @Html.DisplayNameFor(p => p.Method)</label>
+            <select asp-for="Method" class="form-select"
+                    asp-items="@(new SelectList(ViewBag.PaymentMethodsSelectList, "Value", "Text", Model.Method.ToString()))">
+                <option value="">-- Select Payment Method --</option>
+            </select>
+            <span asp-validation-for="Method" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-3 mt-3">
+            <button type="submit" class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-save"></i> Save
+            </button>
+            <a asp-action="GetIndexView" class="btn btn-secondary flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-x-circle"></i> Cancel
+            </a>
+        </div>
+    </form>
+
+    <div class="col-md-4 text-center mt-4 mt-md-0 d-flex justify-content-center align-items-center">
+        <i class="bi bi-wallet2" style="font-size: 6rem; color: #0d6efd;"></i>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

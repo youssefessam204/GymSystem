@@ -1,0 +1,31 @@
+﻿@model GymSystem.Models.SubscriptionType
+
+<h1 class="alert alert-success text-center display-6">
+    Create Subscription Type
+</h1>
+
+
+<form method="post" asp-action="Create" class="col-4 mx-auto">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DurationInDays" class="form-label"></label>
+        <input asp-for="DurationInDays" type="number" class="form-control" />
+        <span asp-validation-for="DurationInDays" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+</form>

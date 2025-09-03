@@ -1,0 +1,98 @@
+﻿@model GymSystem.Models.Customer
+
+<h1 class="alert alert-warning text-center display-6 fw-bold">
+    <i class="bi bi-pencil-square me-2"></i> Edit Customer
+</h1>
+
+<div class="row justify-content-center align-items-start gy-4">
+    <form class="col-lg-4 col-md-6 col-sm-8" method="post" asp-controller="Customers" asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger mb-4"></div>
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ImagePath" />
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-person-fill me-2"></i> @Html.DisplayNameFor(c => c.FullName)
+            </label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-telephone-fill me-2"></i> @Html.DisplayNameFor(c => c.PhoneNumber)
+            </label>
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-envelope-fill me-2"></i> @Html.DisplayNameFor(c => c.Email)
+            </label>
+            <input asp-for="Email" type="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-calendar3 me-2"></i> @Html.DisplayNameFor(c => c.DateOfBirth)
+            </label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-geo-alt-fill me-2"></i> @Html.DisplayNameFor(c => c.Address)
+            </label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-calendar-check-fill me-2"></i> @Html.DisplayNameFor(c => c.JoinDate)
+            </label>
+            <input asp-for="JoinDate" type="date" class="form-control" />
+            <span asp-validation-for="JoinDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-image me-2"></i> @Html.DisplayNameFor(c => c.ImageFile)
+            </label>
+            <input asp-for="ImageFile" type="file" accept=".png,.jpg,.jpeg" class="form-control" id="imageFile" onchange="previewImage()" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-3 mt-4">
+            <button type="submit" class="btn btn-primary flex-fill d-flex align-items-center justify-content-center">
+                <i class="bi bi-save2 me-2"></i> Save Changes
+            </button>
+            <a asp-controller="Customers" asp-action="Index" class="btn btn-secondary flex-fill d-flex align-items-center justify-content-center">
+                <i class="bi bi-arrow-left-circle me-2"></i> Back to List
+            </a>
+        </div>
+    </form>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 text-center">
+        <img src="@Model.ImagePath" id="custImg" class="img-fluid rounded-3 shadow-sm"
+             style="object-fit:contain; max-height: 350px; max-width: 100%;" alt="Customer Image" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function previewImage() {
+            const fileInput = document.getElementById("imageFile");
+            const previewImg = document.getElementById("custImg");
+            if (fileInput.files && fileInput.files[0]) {
+                previewImg.src = URL.createObjectURL(fileInput.files[0]);
+            } else {
+                previewImg.src = '@Model.ImagePath';
+            }
+        }
+    </script>
+}
